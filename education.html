@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Education & Certifications | Tshegofatso Molope</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">Portfolio<span>.</span></a>
+        
+        <div class="live-time-container">
+            <span class="time-pulse-dot"></span>
+            SA Time: <span id="sa-time">Loading...</span>
+        </div>
+
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="education.html" class="active">Education</a></li>
+            <li><a href="service.html">Services</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <h1>My <span>Education</span></h1>
+        <p>Continuous learning and professional certifications that validate my expertise in cloud computing, cybersecurity, and full-stack development.</p>
+    </section>
+
+    <div class="stats-bar">
+        <div class="stat-item">
+            <div class="stat-number">3+</div>
+            <div class="stat-label">Certifications</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">32</div>
+            <div class="stat-label">Credits Earned</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">2025</div>
+            <div class="stat-label">Year Started</div>
+        </div>
+    </div>
+
+    <section class="education-section">
+        <h2 class="section-title">Education</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="glass-card">
+                        <div class="card-year"><i class="fas fa-calendar"></i> 2014 — 2019</div>
+                        <h3 class="card-title">National Senior Certificate</h3>
+                        <p class="card-subtitle">High School</p>
+                        <p class="card-desc">Completed secondary education with a focus on Mathematics and Physical Sciences.</p>
+                        <div class="card-tags">
+                            <span class="card-tag">Mathematics</span>
+                            <span class="card-tag">Physical Sciences</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="certificates-section">
+        <h2 class="section-title">Certifications</h2>
+        <div class="certificates-grid">
+            <div class="cert-card">
+                <div class="cert-icon"><i class="fas fa-cloud"></i></div>
+                <div class="cert-org">Oracle University</div>
+                <h3 class="cert-title">OCI AI Foundations Associate</h3>
+                <p class="cert-desc">Certified understanding of Oracle Cloud Infrastructure core services and AI/ML fundamentals.</p>
+                <div class="cert-skills">
+                    <span class="skill-pill">Oracle Cloud</span>
+                    <span class="skill-pill">AI/ML</span>
+                </div>
+                <button class="view-cert-btn">View Certificate</button>
+            </div>
+
+            <div class="cert-card">
+                <div class="cert-icon"><i class="fas fa-code"></i></div>
+                <div class="cert-org">FNB App Academy</div>
+                <h3 class="cert-title">Full Stack Development</h3>
+                <p class="cert-desc">Comprehensive training covering frontend, backend APIs, and database management.</p>
+                <div class="cert-skills">
+                    <span class="skill-pill">Python</span>
+                    <span class="skill-pill">Django</span>
+                    <span class="skill-pill">React</span>
+                    <span class="skill-pill">HTML</span>
+                    <span class="skill-pill">CSS</span>
+                    <span class="skill-pill">JavaScript</span>
+                    <span class="skill-pill">API</span>
+                </div>
+                <button class="view-cert-btn">View Certificate</button>
+            </div>
+
+            <div class="cert-card">
+                <div class="cert-icon"><i class="fas fa-shield-halved"></i></div>
+                <div class="cert-org">Cisco Academy</div>
+                <h3 class="cert-title">Cybersecurity Essentials</h3>
+                <p class="cert-desc">Foundational knowledge covering common threats and protection strategies.</p>
+                <div class="cert-skills">
+                    <span class="skill-pill">Threat Analysis</span>
+                    <span class="skill-pill">Network Security</span>
+                </div>
+                <button class="view-cert-btn">View Certificate</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Made <span>with passion</span> by Tshegofatso Molope | &copy; 2025</p>
+    </footer>
+
+    <script>
+     
+        
+        async function initSouthAfricanTime() {
+            const timeDisplay = document.getElementById('sa-time');
+            const SA_TIMEZONE = 'Africa/Johannesburg';
+            
+           
+            const apis = [
+                `https://worldtimeapi.org/api/timezone/${SA_TIMEZONE}`,
+                `https://gateway.timeapi.world/timezone/${SA_TIMEZONE}`
+            ];
+            
+            let saDateTime = null;
+            let source = '';
+            
+            for (const apiUrl of apis) {
+                try {
+                    const response = await fetch(apiUrl, { signal: AbortSignal.timeout(5000) });
+                    if (!response.ok) throw new Error('HTTP ' + response.status);
+                    const data = await response.json();
+                    saDateTime = new Date(data.datetime || data.utc_datetime);
+                    source = apiUrl.includes('timeapi') ? 'timeapi.world' : 'worldtimeapi.org';
+                    console.log(`Time synced via ${source}`);
+                    break;
+                } catch (err) {
+                    console.warn(`Failed: ${apiUrl}`, err.message);
+                }
+            }
+            
+           
+            if (!saDateTime) {
+                console.log('Using pure JS fallback for SA time');
+                
+                const now = new Date();
+                const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+                saDateTime = new Date(utc + (2 * 3600000));
+                source = 'local-calc';
+            }
+            
+            
+            const updateClock = () => {
+               
+                saDateTime.setSeconds(saDateTime.getSeconds() + 1);
+                
+                const hours = String(saDateTime.getHours()).padStart(2, '0');
+                const minutes = String(saDateTime.getMinutes()).padStart(2, '0');
+                const seconds = String(saDateTime.getSeconds()).padStart(2, '0');
+                
+                timeDisplay.textContent = `${hours}:${minutes}:${seconds}`;
+                
+                timeDisplay.classList.add('pulse-glow');
+                setTimeout(() => timeDisplay.classList.remove('pulse-glow'), 150);
+            };
+            
+            updateClock(); 
+            setInterval(updateClock, 1000);
+        }
+
+        window.addEventListener('DOMContentLoaded', initSouthAfricanTime);
+    </script>
+</body>
+</html>
+
+
+
+
+

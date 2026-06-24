@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact - Blessing Molope</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="contact.css">
+
+</head>
+
+<body>
+
+  <div class="bars-animation">
+    <div class="bar" style="--i:6;"></div>
+    <div class="bar" style="--i:5;"></div>
+    <div class="bar" style="--i:4;"></div>
+    <div class="bar" style="--i:3;"></div>
+    <div class="bar" style="--i:2;"></div>
+    <div class="bar" style="--i:1;"></div>
+  </div>
+
+  <nav class="navbar">
+    <a href="index.html" class="logo">Portfolio</a>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="education.html">education</a></li>
+      <li><a href="service.html">Service</a></li>
+      <li class="active"><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+  <section class="contact">
+    <div class="contact-container">
+      
+      <div class="contact-info">
+        <h1>Get In Touch</h1>
+        <h2>Let's Work <span class="highlight">Together</span></h2>
+        
+        <p>
+          Have a project in mind or want to collaborate? I'm always open to discussing 
+          new projects, creative ideas, or opportunities to be part of your visions.
+        </p>
+
+        <div class="contact-details">
+          
+          <div class="detail-item">
+            <a href="mailto:tshegoblessing883@gmail.com" class="detail-item-link">
+              <i class="fa-solid fa-envelope"></i>
+              <div class="detail-text">
+                <span>Email</span>
+                <p>tshegoblessing883@gmail.com</p>
+              </div>
+            </a>
+          </div>
+          
+          <div class="detail-item">
+            <a href="tel:+27614702078" class="detail-item-link">
+              <i class="fa-solid fa-phone"></i>
+              <div class="detail-text">
+                <span>Phone</span>
+                <p>+27 61 470 2078</p>
+              </div>
+            </a>
+          </div>
+          
+          
+          <div class="detail-item">
+            <i class="fa-solid fa-location-dot"></i>
+            <div class="detail-text">
+              <span>Location</span>
+              <p>Pretoria</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-social">
+          <h3>Follow Me</h3>
+          <div class="sci">
+            <a href="https://github.com/TSHEGO-pyth"><i class="fa-brands fa-github"></i></a>
+            <a href="https://www.linkedin.com/in/tshegofatso-molope-b9a489304"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="https://www.facebook.com/share/19hdyr2dEn/"><i class="fa-brands fa-facebook"></i></a>
+            <a href="https://x.com/kiddosaidit_za"><i class="fa-brands fa-x-twitter"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form-container">
+        <div class="form-box">
+          <h2>Send Message</h2>
+          
+          <form class="contact-form" id="contactForm">
+            <div class="input-group">
+              <input type="text" name="name" id="name" required>
+              <label>Your Name</label>
+              <i class="fa-solid fa-user"></i>
+            </div>
+
+            <div class="input-group">
+              <input type="email" name="email" id="email" required>
+              <label>Your Email</label>
+              <i class="fa-solid fa-envelope"></i>
+            </div>
+
+            <div class="input-group">
+              <input type="text" name="subject" id="subject" required>
+              <label>Subject</label>
+              <i class="fa-solid fa-tag"></i>
+            </div>
+
+            <div class="input-group textarea">
+              <textarea name="message" id="message" required></textarea>
+              <label>Your Message</label>
+              <i class="fa-solid fa-message"></i>
+            </div>
+
+            <button type="submit" id="submitBtn" class="btn submit-btn">
+              <span>Send Message</span>
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+
+            <div id="successMessage" class="success-message">
+              <i class="fa-solid fa-check-circle"></i>
+              <span>Message sent successfully! I'll reply soon.</span>
+            </div>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      
+      const form = document.getElementById('contactForm');
+      const submitBtn = document.getElementById('submitBtn');
+      const successMsg = document.getElementById('successMessage');
+      const originalBtnHTML = submitBtn.innerHTML;
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        submitBtn.disabled = true;
+        submitBtn.style.opacity = '0.8';
+        submitBtn.innerHTML = `
+          <span>Sending...</span>
+          <i class="fa-solid fa-spinner fa-spin"></i>
+        `;
+
+        setTimeout(() => {
+          submitBtn.innerHTML = `
+            <span>Sent!</span>
+            <i class="fa-solid fa-check"></i>
+          `;
+          submitBtn.style.backgroundColor = '#28a745';
+          successMsg.style.display = 'flex';
+
+          setTimeout(() => {
+            form.reset();
+            submitBtn.innerHTML = originalBtnHTML;
+            submitBtn.style.backgroundColor = '';
+            submitBtn.style.opacity = '1';
+            submitBtn.disabled = false;
+            successMsg.style.display = 'none';
+          }, 3000);
+        }, 1800);
+      });
+
+      
+      const contactLinks = document.querySelectorAll('.detail-item-link');
+      contactLinks.forEach(link => {
+        link.addEventListener('touchstart', () => {
+          link.style.transform = 'scale(0.95)';
+        });
+        link.addEventListener('touchend', () => {
+          link.style.transform = 'scale(1)';
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
+
+
